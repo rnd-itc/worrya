@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>صندوق المخاوف</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--teal:#0F766E;--pink:#9D174D;--blue:#1E3A8A;--yellow:#A16207;--cream:#FFFDF7;--dark:#0F172A;}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
+    body{margin:0;font-family:'Cairo',Arial,sans-serif;direction:rtl;background:linear-gradient(180deg,#0F766E 0%, #1E3A8A 48%, #9D174D 100%);color:#fff}
+    .app{max-width:560px;margin:0 auto;min-height:100vh;padding:16px;display:flex;flex-direction:column;gap:16px}
+    .glass{border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(0,0,0,.18);padding:16px}
+    .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.15);padding:6px 12px;font-size:12px;font-weight:700;margin-bottom:8px}
+    h1{margin:0;font-size:2rem;line-height:1.15}
+    .header-text{margin-top:8px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.92)}
+    .hero{border-radius:24px;background:rgba(255,255,255,.15);padding:8px 12px;font-size:2.3rem;box-shadow:0 8px 18px rgba(0,0,0,.14);flex-shrink:0}
+    .main-panel{border-radius:28px;background:var(--cream);color:var(--dark);box-shadow:0 18px 36px rgba(0,0,0,.18);padding:16px}
+    .info-box{margin-bottom:16px;border-radius:24px;border:2px dashed var(--yellow);background:#fffaf0;padding:16px}
+    .info-title{font-weight:700;color:var(--pink)}.info-text{margin-top:8px;font-size:14px;line-height:1.9;color:#334155}
+    .section-card{margin-bottom:16px;border-radius:24px;background:#fff;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+    .soft-card{margin-bottom:16px;border-radius:24px;background:#f8fafc;padding:16px}
+    .section-title{margin-bottom:12px;font-size:20px;font-weight:700;color:var(--blue)}
+    .grounding{font-size:14px;line-height:1.9;color:#475569}.grounding div{margin-bottom:6px}
+    textarea{width:100%;min-height:150px;border-radius:20px;border:1px solid #cbd5e1;padding:14px;font-size:16px;line-height:1.9;color:#1f2937;outline:none;font-family:inherit;resize:vertical;background:#fff;margin-top:12px}
+    .label{display:block;font-size:15px;font-weight:700;color:#475569;margin-bottom:10px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{border-radius:999px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .12s ease}
+    .chip:active,.action-btn:active,.worry-btn:active,.remove-btn:active{transform:scale(.98)}
+    .worry-list{display:flex;flex-direction:column;gap:12px}
+    .worry-btn{width:100%;border-radius:18px;padding:14px;text-align:right;cursor:pointer;font-family:inherit;border:1px solid #E2E8F0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .worry-cat{font-size:13px;font-weight:700}.worry-text{margin-top:6px;font-size:14px;line-height:1.8}
+    .prompt-box{margin-top:12px;border-radius:20px;background:#fff;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .prompt-title{font-size:16px;font-weight:700;color:var(--teal)}.prompt-text{margin-top:6px;font-size:14px;line-height:1.8;color:#475569}
+    .remove-btn{margin-top:12px;border:none;border-radius:18px;padding:12px 14px;background:#334155;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+    .action-btn{border:none;border-radius:24px;padding:16px;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.14);font-family:inherit}
+    .summary-banner{border-radius:28px;padding:20px;color:#fff;box-shadow:0 16px 28px rgba(0,0,0,.16)}
+    .summary-row{display:flex;align-items:center;gap:12px}
+    .summary-icon{border-radius:18px;background:rgba(255,255,255,.15);padding:12px;font-size:30px;line-height:1;flex-shrink:0}
+    .summary-small{font-size:14px;color:rgba(255,255,255,.82)}.summary-big{font-size:28px;font-weight:700;margin-top:4px}
+    .summary-text{margin-top:12px;font-size:14px;line-height:1.9;color:rgba(255,255,255,.95)}
+    .summary-list{margin:0;padding-right:20px;color:#475569}.summary-list li{margin-bottom:6px;font-size:14px;line-height:1.8}
+    .footer{border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:16px;text-align:center;font-size:14px;line-height:1.8;color:rgba(255,255,255,.92)}
+    @media (max-width:480px){.app{padding:12px}h1{font-size:1.8rem}.actions{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header-top">
+        <div>
+          <div class="badge">🛡️ تطبيق عائلي في حالات الطوارئ</div>
+          <h1>صندوق المخاوف</h1>
+          <div class="header-text">مكان لإخراج المخاوف من الرأس، إعطائها اسمًا، وتقرير ما ينتمي للآن وما يمكن وضعه جانبًا للحظة.</div>
+        </div>
+        <div class="hero">📦</div>
+      </div>
+    </header>
+    <main class="main-panel" id="mainPanel"></main>
+    <footer class="footer">حتى في عائلة تحت ضغط، تفريغ صغير ودقيق للمخاوف يمكن أن يخلق مزيدًا من الهدوء والنظام والصمود.</footer>
+  </div>
+  <script>
+    const palette={teal:"#0F766E",pink:"#9D174D",blue:"#1E3A8A",yellow:"#A16207",cream:"#FFFDF7",dark:"#0F172A"};
+    const categories=[{id:"me",label:"عني",emoji:"💛"},{id:"kids",label:"عن الأطفال",emoji:"👧"},{id:"fighter",label:"عن من في الخدمة",emoji:"🪖"},{id:"home",label:"عن البيت",emoji:"🏠"},{id:"other",label:"شيء آخر",emoji:"🌧️"}];
+    const groundingIdeas=["الآن نختار قلقًا واحدًا فقط وننظر إليه.","ليس كل قلق يجب حله الآن. جزء يمكن وضعه في الصندوق لوقت محدود.","مسموح أن نقول: هذا مهم لي، لكن لن أفكر فيه طوال اليوم."];
+    const actionPrompts=[{title:"ما الذي بسيطرتي الآن؟",text:"مثلاً: إرسال رسالة، تحضير شيء لغد، طلب مساعدة، شرب ماء، التنفس، وضع تذكير."},{title:"ما الذي ليس بسيطرتي الآن؟",text:"إذا لم يكن بسيطرتي، يمكن وضعه في الصندوق والعودة إليه في وقت آخر بدلاً من حمله طوال اليوم."},{title:"ما الذي سيساعد الأطفال الآن؟",text:"معلومات أقل، حضور أكثر. جملة قصيرة، مهمة صغيرة، حضن، روتين بسيط."}];
+    let worryText="";let category="me";let items=[];let selectedId=null;let done=false;
+    const mainPanel=document.getElementById("mainPanel");
+    function chosenCategory(id){return categories.find(c=>c.id===id)}
+    function addWorry(){const area=document.getElementById("worryText");if(area)worryText=area.value.trim();if(!worryText)return;const newItem={id:Date.now(),text:worryText,category:category};items=[newItem,...items];selectedId=newItem.id;worryText="";render()}
+    function removeItem(id){items=items.filter(item=>item.id!==id);if(selectedId===id)selectedId=null;render()}
+    function setCategory(id){category=id;render()}
+    function setSelected(id){selectedId=id;render()}
+    function goDone(){const area=document.getElementById("worryText");if(area)worryText=area.value;done=true;render()}
+    function backToMain(){done=false;render()}
+    function resetAll(){worryText="";category="me";items=[];selectedId=null;done=false;render()}
+    function renderMain(){
+      const selectedItem=items.find(item=>item.id===selectedId)||null;
+      mainPanel.innerHTML=`
+        <div class="info-box"><div class="info-title">ماذا نفعل هنا؟</div><div class="info-text">بدلاً من حمل كل المخاوف بالداخل، نكتبها واحدة واحدة. ليس لإلغائها — بل لكي لا تغرق اليوم كله.</div></div>
+        <div class="soft-card"><div class="section-title">💛 قلق واحد في كل مرة</div><div class="grounding">${groundingIdeas.map(idea=>`<div>• ${idea}</div>`).join("")}</div></div>
+        <div class="section-card"><label class="label">ما الذي يقلقني الآن؟</label><textarea id="worryText" placeholder="مثلاً: أقلق من المكالمة التي لم أتلقاها... صعب عليّ مع المساء وحدي... لا أعرف كيف سيتحمل الأطفال غدًا...">${worryText}</textarea></div>
+        <div class="section-card"><div class="label">لأي صندوق ينتمي القلق؟</div><div class="chips">${categories.map(c=>`<button class="chip" onclick="setCategory('${c.id}')" style="background:${category===c.id?palette.blue:'#F8FAFC'};color:${category===c.id?'white':palette.dark};border:2px solid ${category===c.id?palette.blue:'#E2E8F0'};">${c.emoji} ${c.label}</button>`).join("")}</div></div>
+        <div class="actions"><button class="action-btn" style="background:var(--pink)" onclick="addWorry()">✨ إدخال في الصندوق</button><button class="action-btn" style="background:var(--teal)" onclick="goDone()">المتابعة</button></div>
+        <div class="section-card" style="margin-top:16px"><div class="section-title" style="color:var(--pink)">🔒 المخاوف التي في الصندوق</div>${items.length===0?`<div class="grounding">لم تُدخل مخاوف بعد. يمكن البدء بواحدة صغيرة.</div>`:`<div class="worry-list">${items.map(item=>{const cat=chosenCategory(item.category);const active=selectedId===item.id;return`<button class="worry-btn" onclick="setSelected(${item.id})" style="background:${active?palette.blue:'#fff'};color:${active?'white':palette.dark};border-color:${active?palette.blue:'#E2E8F0'};"><div class="worry-cat">${cat.emoji} ${cat.label}</div><div class="worry-text">${item.text}</div></button>`;}).join("")}</div>`}</div>
+        ${selectedItem?`<div class="soft-card"><div class="section-title">الآن نفحص القلق المختار</div><div class="prompt-box"><div class="prompt-text">${selectedItem.text}</div></div>${actionPrompts.map(item=>`<div class="prompt-box"><div class="prompt-title">${item.title}</div><div class="prompt-text">${item.text}</div></div>`).join("")}<button class="remove-btn" onclick="removeItem(${selectedItem.id})">🗑️ إزالة القلق من الصندوق</button></div>`:""}`;
+    }
+    function renderSummary(){
+      mainPanel.innerHTML=`
+        <div class="summary-banner" style="background:linear-gradient(135deg,${palette.teal},${palette.blue})"><div class="summary-row"><div class="summary-icon">🌿</div><div><div class="summary-small">ملخص قصير</div><div class="summary-big">ليس كل قلق يجب أن يدير اليوم كله</div></div></div><div class="summary-text">المخاوف حقيقية. لكن عندما نعطيها اسمًا ومكانًا ووقتًا — يمكننا التنفس أفضل قليلاً، والتفرغ لما هو مهم الآن.</div></div>
+        <div class="section-card" style="margin-top:16px"><div class="section-title">✅ ما الذي آخذه معي لليوم؟</div><ul class="summary-list"><li>• لست مضطرًا/ة لحل كل شيء الآن.</li><li>• أستطيع اختيار قلق واحد والعناية به فقط.</li><li>• مسموح لي وضع جزء من المخاوف في الصندوق والعودة إليها في وقت آخر.</li><li>• الأطفال يحتاجون مني إغراقًا أقل وحضورًا هادئًا أكثر.</li></ul></div>
+        <div class="soft-card"><div class="section-title" style="color:var(--pink)">ما الذي بقي في الصندوق الآن؟</div>${items.length>0?items.map(item=>{const cat=chosenCategory(item.category);return`<div class="prompt-box"><div class="prompt-title">${cat.emoji} ${cat.label}</div><div class="prompt-text">${item.text}</div></div>`;}).join(""):`<div class="grounding">الصندوق فارغ الآن — وهذا أيضًا بخير.</div>`}</div>
+        <div class="actions"><button class="action-btn" style="background:var(--blue)" onclick="backToMain()">رجوع</button><button class="action-btn" style="background:var(--teal)" onclick="resetAll()">↺ بداية جديدة</button></div>`;
+    }
+    function render(){if(done)renderSummary();else renderMain()}
+    window.addWorry=addWorry;window.removeItem=removeItem;window.setCategory=setCategory;window.setSelected=setSelected;window.goDone=goDone;window.backToMain=backToMain;window.resetAll=resetAll;
+    render();
+  </script>
+</body>
+</html>
